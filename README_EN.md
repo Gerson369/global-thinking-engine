@@ -73,6 +73,24 @@ Consequential personal or career choices, business and product decisions, strate
 
 ## Quick Start
 
+**One-click install (recommended)**
+
+Linux / macOS / WSL / Git Bash:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.sh | bash
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.ps1 | iex
+```
+
+The script downloads the latest release, verifies the package layout (a single `thinking-engine/` root with `SKILL.md`), and installs it into your skills directory (default `~/.codex/skills/`, override with the `SKILL_DIR` environment variable).
+
+**Manual install**
+
 1. Download `thinking-engine-v6.0.0.zip` from [Releases](../../releases);
 2. Unzip and confirm there is a single `thinking-engine` directory;
 3. Import it following the current Codex Skills installation documentation for your environment;

@@ -175,6 +175,24 @@ flowchart TD
 
 ## 快速开始
 
+**一键安装（推荐）**
+
+Linux / macOS / WSL / Git Bash：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.sh | bash
+```
+
+Windows PowerShell：
+
+```powershell
+irm https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.ps1 | iex
+```
+
+脚本会自动下载最新 Release、校验包结构（单一 `thinking-engine/` 根目录 + `SKILL.md`）并安装到技能目录（默认 `~/.codex/skills/`，可用 `SKILL_DIR` 环境变量自定义）。仅需要 curl/wget 和 unzip/python（Windows 无额外依赖）。
+
+**手动安装**
+
 1. 从 [GitHub Releases](../../releases) 下载 `thinking-engine-v6.0.0.zip`；
 2. 解压后确认只有一个 `thinking-engine` 目录；
 3. 请按照当前 Codex Skills 安装文档导入该目录（不同宿主环境的 Skill 目录以官方文档为准，本项目不猜测具体路径）；
@@ -203,6 +221,7 @@ Use $thinking-engine to 分析这个决定，先识别真正问题，再给出�
 ├── CHANGELOG.md             # 版本变更记录
 ├── AUDIT_REPORT.md          # 最新包审计报告
 ├── README.md / README_EN.md # 项目说明
+├── install.sh / install.ps1 # 一键安装脚本（Linux/macOS / Windows）
 ├── agents/openai.yaml       # 宿主界面元数据
 ├── assets/icon.svg          # 图标
 ├── references/              # 39 个参考文件
