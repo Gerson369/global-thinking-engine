@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or reference Global Thinking Engine, please cite it as below."
+title: "Global Thinking Engine"
+authors:
+  - name: "Gerson格森"
+type: software
+version: "6.0.0"
+date-released: "2026-07-24"
+repository-code: "https://github.com/Gerson369/global-thinking-engine"
+abstract: "A decision-quality reasoning engine that identifies the real question, challenges the preferred answer, and turns complex analysis into clear decisions and actionable next steps. 中文名称：全局思维引擎。"
+keywords:
+  - "decision-making"
+  - "critical-thinking"
+  - "mental-models"
+  - "reasoning"
+  - "AI-skill"
+license: "MPL-2.0"
