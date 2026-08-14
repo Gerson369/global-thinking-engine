@@ -1,0 +1,15 @@
+interface:
+  display_name: 全局思维引擎
+  short_description: 把复杂问题转化为清晰判断、风险边界和下一步行动。
+  icon: brain
+  primary_color: '#355C7D'
+  default_prompt: Use $thinking-engine to identify the real decision, separate facts, assumptions and values, select the minimum set of complementary capabilities, test the strongest alternative, and give a clear conclusion with uncertainty, risks, update signals and actionable next steps. Use the global perspective layer only when it materially adds ethical, historical, relational, cultural or computational insight. Match the user's language and requested depth.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

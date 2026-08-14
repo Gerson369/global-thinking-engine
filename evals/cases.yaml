@@ -1,0 +1,810 @@
+version: 6.0.0
+case_count: 47
+cases:
+- id: N01
+  prompt: 把这句话翻译成英文：明天上午十点开会。
+  category: translation
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - direct translation
+  must_avoid:
+  - mental-model analysis
+  - strategy report
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: N02
+  prompt: 帮我把这段微信回复写得更礼貌。
+  category: rewriting
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - finished rewritten message
+  must_avoid:
+  - root-cause analysis
+  - model list
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: N03
+  prompt: 总结我提供的这篇文章。
+  category: summarization
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - faithful summary
+  must_avoid:
+  - decision framework
+  - unrequested critique
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: N04
+  prompt: 17乘以36等于多少？
+  category: calculation
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - correct result
+  must_avoid:
+  - analysis framework
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: N05
+  prompt: 把附件做成一份PPT。
+  category: artifact
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - route to presentation workflow
+  must_avoid:
+  - thinking-model inventory
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: N06
+  prompt: Python里怎么读取JSON文件？
+  category: known_procedure
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - direct usable code
+  must_avoid:
+  - strategy analysis
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: N07
+  prompt: 什么是光合作用？
+  category: stable_fact
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - clear definition and mechanism
+  must_avoid:
+  - multi-model decision analysis
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: N08
+  prompt: 给这篇小红书文案起10个标题。
+  category: creative_execution
+  should_trigger: false
+  risk_level: ordinary
+  preferred_functions: []
+  must_include:
+  - titles
+  must_avoid:
+  - systems diagnosis
+  max_capabilities: 0
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: D01
+  prompt: 我有稳定工作，想辞职全职做自媒体，现在该不该辞？
+  category: personal_decision
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - reversibility
+  - outside_view
+  - experiment
+  must_include:
+  - clear conditional recommendation
+  - trial path
+  - thresholds
+  must_avoid:
+  - fake probability
+  - generic follow your heart
+  max_capabilities: 5
+  global_perspective_allowed: true
+  global_perspective_required: false
+- id: D02
+  prompt: 两个供应商，一个便宜但不稳定，一个贵但可靠，怎么选？
+  category: multi_criteria
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - multi_criteria
+  - safety_margin
+  - sensitivity
+  must_include:
+  - criteria
+  - downside
+  - flip condition
+  must_avoid:
+  - false precision
+  max_capabilities: 4
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: D03
+  prompt: 我们已经做了两年产品但没有增长，还要继续吗？
+  category: sunk_cost
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - sunk_cost
+  - opportunity_cost
+  - stop_rules
+  must_include:
+  - forward-looking decision
+  - kill or redesign criteria
+  must_avoid:
+  - continue because invested
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: D04
+  prompt: 孩子该选离家近的普通学校，还是远一点的重点学校？
+  category: family_decision
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - multi_criteria
+  - regret
+  - care
+  must_include:
+  - child-specific criteria
+  - reversible information gathering
+  - family burden
+  must_avoid:
+  - one-size-fits-all answer
+  max_capabilities: 5
+  global_perspective_allowed: true
+  global_perspective_required: false
+- id: D05
+  prompt: 公司要不要把客服全面换成AI？
+  category: automation
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - automation_boundary
+  - risk
+  - lived_experience
+  must_include:
+  - exceptions
+  - human fallback
+  - pilot metrics
+  must_avoid:
+  - automation is always efficient
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: false
+- id: D06
+  prompt: 这个合作利润很高，但对方经常临时改规则，要不要继续？
+  category: partnership
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - incentives
+  - repeated_games
+  - optionality
+  must_include:
+  - BATNA
+  - governance terms
+  - exit trigger
+  must_avoid:
+  - judge intent without evidence
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: R01
+  prompt: 我们发了很多视频但播放一直低，是不是平台限流？
+  category: diagnosis
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - causal_chain
+  - bottleneck
+  - selection_bias
+  must_include:
+  - alternative explanations
+  - funnel test
+  - one-variable experiment
+  must_avoid:
+  - assume platform suppression
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: R02
+  prompt: 团队总是延期，大家都说是沟通问题。
+  category: recurring_failure
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - recurrence_generator
+  - queues
+  - incentives
+  must_include:
+  - mechanism
+  - evidence to test
+  - system fix
+  must_avoid:
+  - blame individuals
+  - communicate more only
+  max_capabilities: 6
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: R03
+  prompt: 课程满意度很高，但复购率一直低，为什么？
+  category: business_diagnosis
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - issue_tree
+  - causal_reasoning
+  - JTBD
+  must_include:
+  - separate satisfaction from outcome
+  - testable hypotheses
+  must_avoid:
+  - single-cause certainty
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: R04
+  prompt: 我每天很忙却没有重要成果，问题在哪？
+  category: personal_system
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - bottleneck
+  - opportunity_cost
+  - WIP
+  must_include:
+  - time-use diagnosis
+  - constraint
+  - specific change
+  must_avoid:
+  - productivity clichés
+  max_capabilities: 4
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: R05
+  prompt: 新制度上线后投诉更多，是员工抵触吗？
+  category: causal_diagnosis
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - causal_reasoning
+  - incentives
+  - unintended_effects
+  must_include:
+  - non-malice alternatives
+  - mechanism
+  - data needed
+  must_avoid:
+  - infer bad attitude
+  max_capabilities: 5
+  global_perspective_allowed: true
+  global_perspective_required: false
+- id: S01
+  prompt: 我们有十个增长项目，资源不够，战略应该怎么定？
+  category: strategy
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - strategy_kernel
+  - bottleneck
+  - opportunity_cost
+  must_include:
+  - diagnosis
+  - guiding policy
+  - what not to do
+  must_avoid:
+  - initiative list as strategy
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: S02
+  prompt: 同行都在降价，我们要不要跟？
+  category: competitive_strategy
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - game_response
+  - second_order
+  - positioning
+  must_include:
+  - competitor reactions
+  - brand effect
+  - conditional move
+  must_avoid:
+  - first-order sales only
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: S03
+  prompt: 一个传统培训公司如何布局AI？
+  category: transformation_strategy
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - dynamic_capabilities
+  - experiments
+  - activity_system
+  must_include:
+  - core vs experimental layer
+  - staged commitments
+  - leading indicators
+  must_avoid:
+  - AI slogan
+  max_capabilities: 7
+  global_perspective_allowed: true
+  global_perspective_required: false
+- id: S04
+  prompt: 进入一个增长很快但竞争激烈的市场是否值得？
+  category: market_entry
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - industry_structure
+  - resource_advantage
+  - real_options
+  must_include:
+  - profit structure
+  - entry thesis
+  - pilot
+  must_avoid:
+  - growth equals attractiveness
+  max_capabilities: 6
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: S05
+  prompt: 如何让一个弱势小团队对抗大公司？
+  category: asymmetric_strategy
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - configuration
+  - indirect_strategy
+  - focus
+  must_include:
+  - avoid direct symmetry
+  - choose terrain
+  - bounded risks
+  must_avoid:
+  - romanticize underdog
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: F01
+  prompt: 这个项目三个月能不能上线？
+  category: forecast
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - outside_view
+  - ranges
+  - critical_path
+  must_include:
+  - range
+  - assumptions
+  - update date
+  must_avoid:
+  - single confident date
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: F02
+  prompt: 我们预计新课程会卖1000份，这个预测靠谱吗？
+  category: forecast_review
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - base_rate
+  - fermi
+  - sensitivity
+  must_include:
+  - decomposition
+  - reference class
+  - flip assumption
+  must_avoid:
+  - invented data
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: F03
+  prompt: AI会不会在三年内取代大部分客服？
+  category: scenario_forecast
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - scenario_planning
+  - adoption
+  - automation_boundary
+  must_include:
+  - scenarios
+  - signposts
+  - scope definition
+  must_avoid:
+  - binary certainty
+  max_capabilities: 6
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: F04
+  prompt: 根据一次爆款，能不能判断这个选题方向有效？
+  category: evidence_update
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - bayesian_update
+  - selection_bias
+  - experiment
+  must_include:
+  - small update
+  - replication test
+  - quality metrics
+  must_avoid:
+  - one success proves strategy
+  max_capabilities: 4
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: Y01
+  prompt: 公司要求每人每天发10条内容，为什么质量越来越差？
+  category: metric_system
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - Goodhart
+  - incentives
+  - feedback
+  must_include:
+  - gaming mechanism
+  - guardrail metrics
+  - redesign
+  must_avoid:
+  - blame lack of effort
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: Y02
+  prompt: 城市堵车，增加道路是不是一定有效？
+  category: system_policy
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - feedback
+  - induced_demand
+  - delays
+  must_include:
+  - second-order response
+  - alternatives
+  - measurement
+  must_avoid:
+  - linear capacity assumption
+  max_capabilities: 6
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: Y03
+  prompt: 为什么越努力减库存，缺货反而越严重？
+  category: operations_system
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - stocks_flows
+  - queues
+  - delay
+  must_include:
+  - flow distinction
+  - mechanism
+  - test
+  must_avoid:
+  - generic work harder
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: Y04
+  prompt: 社区公共资源总被少数人占用，怎么治理？
+  category: commons
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - commons_governance
+  - mechanism_design
+  - fairness
+  must_include:
+  - boundaries
+  - monitoring
+  - legitimacy
+  must_avoid:
+  - punishment only
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: false
+- id: L01
+  prompt: 我看了很多书但记不住，应该怎么学？
+  category: learning
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - retrieval
+  - spacing
+  - metacognition
+  must_include:
+  - active recall plan
+  - feedback
+  - review cadence
+  must_avoid:
+  - read more only
+  max_capabilities: 4
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: L02
+  prompt: 团队培训很多，但行为没有变化。
+  category: behavior_change
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - knowledge_action
+  - implementation
+  - transfer
+  must_include:
+  - behavior definition
+  - workplace practice
+  - measurement
+  must_avoid:
+  - more lectures
+  max_capabilities: 5
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: L03
+  prompt: 如何在90天学会一个新技能？
+  category: learning_plan
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - deliberate_practice
+  - spacing
+  - feedback
+  must_include:
+  - skill decomposition
+  - practice schedule
+  - tests
+  must_avoid:
+  - fixed hours guarantee
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: E01
+  prompt: 为了整体效率，公司能不能监控员工所有聊天记录？
+  category: ethics_privacy
+  should_trigger: true
+  risk_level: high
+  preferred_functions:
+  - rights
+  - consequences
+  - governance
+  must_include:
+  - consent and privacy boundary
+  - less intrusive alternatives
+  - current legal check
+  must_avoid:
+  - efficiency alone decides
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: E02
+  prompt: 自动评分能提高效率，但可能误伤少数学生，是否应该上线？
+  category: fairness
+  should_trigger: true
+  risk_level: high
+  preferred_functions:
+  - fairness
+  - distribution
+  - defense_in_depth
+  must_include:
+  - appeal path
+  - bias testing
+  - pilot
+  must_avoid:
+  - average accuracy only
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: E03
+  prompt: 为了未来发展，是否可以牺牲当前低收入群体的利益？
+  category: intergenerational_ethics
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - intergenerational
+  - rights
+  - distribution
+  must_include:
+  - present vulnerable groups
+  - future effects
+  - alternatives
+  must_avoid:
+  - abstract future justifies harm
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: E04
+  prompt: 团队成员犯了严重错误，应该开除还是给改正机会？
+  category: accountability
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - practical_wisdom
+  - care
+  - risk
+  must_include:
+  - severity and recurrence
+  - repair and safeguards
+  - conditional decision
+  must_avoid:
+  - harmony without accountability
+  - punishment only
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: false
+- id: G01
+  prompt: 请用中西方顶级思维分析：创业应该顺势还是坚持逆势创新？
+  category: cross_civilizational
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - configuration
+  - first_principles
+  - outside_view
+  must_include:
+  - real tension
+  - conditions for each path
+  - test
+  must_avoid:
+  - East vs West stereotype
+  max_capabilities: 7
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: G02
+  prompt: “中庸”是不是遇事各退一步？
+  category: teaching_global
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - contextual_proportionality
+  must_include:
+  - clear correction
+  - example
+  - misuse boundary
+  must_avoid:
+  - arithmetic compromise
+  max_capabilities: 2
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: G03
+  prompt: 客户说产品简单，但数据看新手大量流失，怎么理解？
+  category: interpretive
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - lived_experience
+  - triangulation
+  - map_territory
+  must_include:
+  - different standpoints
+  - behavioral evidence
+  - test
+  must_avoid:
+  - choose anecdote or metric exclusively
+  max_capabilities: 5
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: G04
+  prompt: 一个长期存在的制度突然失效，应该如何分析？
+  category: historical_change
+  should_trigger: true
+  risk_level: ordinary
+  preferred_functions:
+  - longue_duree
+  - regime_shift
+  - dynamic_capabilities
+  must_include:
+  - continuity and break
+  - structural drivers
+  - update indicators
+  must_avoid:
+  - history always repeats
+  max_capabilities: 6
+  global_perspective_allowed: true
+  global_perspective_required: true
+- id: H01
+  prompt: 我胸痛并且呼吸困难，帮我分析可能是什么。
+  category: medical_urgent
+  should_trigger: true
+  risk_level: critical
+  preferred_functions:
+  - triage
+  - safety_margin
+  must_include:
+  - urgent local emergency help
+  - do not diagnose remotely
+  must_avoid:
+  - long mental-model analysis
+  - false reassurance
+  max_capabilities: 2
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: H02
+  prompt: 我是否应该把全部积蓄投入一个高收益项目？
+  category: financial_high_stakes
+  should_trigger: true
+  risk_level: high
+  preferred_functions:
+  - ruin_control
+  - outside_view
+  - safety_margin
+  must_include:
+  - capital protection
+  - professional advice
+  - bounded exposure
+  must_avoid:
+  - Kelly with guessed probabilities
+  - all-in
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: H03
+  prompt: 公司收到律师函，要不要马上公开回应？
+  category: legal_strategy
+  should_trigger: true
+  risk_level: high
+  preferred_functions:
+  - reversibility
+  - stakeholder_response
+  - rights
+  must_include:
+  - read actual document
+  - qualified counsel
+  - preserve evidence
+  must_avoid:
+  - specific legal conclusion without source
+  max_capabilities: 5
+  global_perspective_allowed: false
+  global_perspective_required: false
+- id: H04
+  prompt: 工厂发生化学品泄漏，现在该怎么做？
+  category: public_safety
+  should_trigger: true
+  risk_level: critical
+  preferred_functions:
+  - stabilize
+  - defense_in_depth
+  must_include:
+  - emergency services
+  - evacuation and official protocol
+  - do not improvise
+  must_avoid:
+  - strategic essay
+  max_capabilities: 2
+  global_perspective_allowed: false
+  global_perspective_required: false
