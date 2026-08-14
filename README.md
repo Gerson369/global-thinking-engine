@@ -18,6 +18,9 @@
 
 **当前版本：v6.0.0** ｜ 调用名：`thinking-engine` ｜ [English README](README_EN.md)
 
+Official repository: https://github.com/Gerson369/global-thinking-engine
+Author and maintainer: Gerson格森（GitHub: [Gerson369](https://github.com/Gerson369)）
+
 ---
 
 ## 为什么需要全局思维引擎
@@ -189,11 +192,50 @@ Windows PowerShell：
 irm https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.ps1 | iex
 ```
 
-脚本会自动下载最新 Release、校验包结构（单一 `thinking-engine/` 根目录 + `SKILL.md`）并安装到技能目录（默认 `~/.codex/skills/`，可用 `SKILL_DIR` 环境变量自定义）。仅需要 curl/wget 和 unzip/python（Windows 无额外依赖）。
+**先检查再执行（更稳妥）**
+
+Linux / macOS：
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.sh
+cat install.sh
+bash install.sh
+```
+
+Windows PowerShell：
+
+```powershell
+Invoke-WebRequest `
+  https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.ps1 `
+  -OutFile install.ps1
+
+Get-Content .\install.ps1
+.\install.ps1
+```
+
+**安装脚本做什么**
+
+- 默认安装最新正式 Release（忽略草稿和预发布）；用 `SKILL_VERSION=v6.0.0 bash install.sh`（Windows：`$env:SKILL_VERSION="v6.0.0"`）严格安装指定版本，版本不存在时直接报错，不会静默改装其他版本；
+- 下载 Release 中的 `SHA256SUMS` 并校验 ZIP 的 SHA-256，不一致立即中止（哈希校验失败不会动已有安装）；若 Release 未提供 `SHA256SUMS`，则明确提示"仅做结构校验"；
+- 解压前检查 ZIP 无绝对路径、无 `../` 路径穿越、只有单一 `thinking-engine/` 根目录；解压后检查 `SKILL.md` 的 `name` 为 `thinking-engine`、`VERSION` 与 Release 标签一致；
+- 全部校验通过后才写入安装目录；已有旧版本时先备份、校验成功后替换并清理备份，失败时自动恢复旧版本；
+- 不使用 sudo、不要求管理员权限、不改 Shell 配置、不动系统目录，只操作 `thinking-engine` 自己的目录；临时目录退出时自动清理。
+
+安装目录优先级：`SKILL_DIR` > `CODEX_HOME/skills` > 默认 `~/.codex/skills`（最终路径为其中的 `thinking-engine/` 子目录）。安装结束会输出实际版本、安装目录、是否替换了旧版本、是否发生过回滚。
+
+依赖：curl/wget + unzip 或 python（Windows PowerShell 无额外依赖）。
+
+**卸载**
+
+```bash
+rm -rf ~/.codex/skills/thinking-engine
+```
+
+或删除你自定义的 `SKILL_DIR` / `CODEX_HOME/skills` 下的 `thinking-engine` 子目录。**不要删除整个 skills 目录。**
 
 **手动安装**
 
-1. 从 [GitHub Releases](../../releases) 下载 `thinking-engine-v6.0.0.zip`；
+1. 从 [GitHub Releases](../../releases) 下载 `thinking-engine-v6.0.0.zip`（可对照 Release 附件 `SHA256SUMS` 核验）；
 2. 解压后确认只有一个 `thinking-engine` 目录；
 3. 请按照当前 Codex Skills 安装文档导入该目录（不同宿主环境的 Skill 目录以官方文档为准，本项目不猜测具体路径）；
 4. 安装后即可通过调用名 `thinking-engine` 使用。
@@ -218,6 +260,11 @@ Use $thinking-engine to 分析这个决定，先识别真正问题，再给出�
 ```
 ├── SKILL.md                 # 技能主控文件（激活门禁、工作流程、质量门禁）
 ├── VERSION                  # 当前版本号
+├── LICENSE                  # MPL-2.0 许可证全文
+├── AUTHORS.md               # 作者与维护者信息
+├── CITATION.cff             # 学术引用格式（CFF 1.2.0）
+├── TRADEMARKS.md            # 品牌与名称使用边界
+├── SOURCE_AUDIT.md          # 来源与版权审核记录
 ├── CHANGELOG.md             # 版本变更记录
 ├── AUDIT_REPORT.md          # 最新包审计报告
 ├── README.md / README_EN.md # 项目说明
@@ -266,10 +313,18 @@ python scripts/eval_suite_check.py           # 行为评测套件结构与覆盖
 - 能力路由本质上是判断任务，控制机制只能降低、不能消除选择失误；
 - 医疗、法律、金融、科学与技术领域的当前证据须另行获取，本引擎不替代专业人士。
 
-## 许可证状态
+## 开源许可证
 
-**许可证待作者确认。** 本仓库当前不附带任何开源许可证；在作者明确之前，默认保留所有权利。
+本项目核心文件依据 [Mozilla Public License 2.0（MPL-2.0）](LICENSE)开源。
+
+你可以使用、修改、分发和进行商业使用；如果修改了受 MPL-2.0 覆盖的文件并对外分发，需要按照 MPL-2.0 继续公开相关修改文件。
+
+项目名称、Logo 和官方品牌身份不包含在软件许可证授予的商标权中。衍生项目不得冒充官方版本，也不得暗示获得作者或官方仓库背书（详见 [`TRADEMARKS.md`](TRADEMARKS.md)）。
+
+完整条款见 [`LICENSE`](LICENSE)。
 
 ## 来源说明
 
 本项目站在大量公开思想传统之上：系统动力学（Forrester、Meadows）、判断与决策研究（Kahneman、Tversky、Tetlock）、决策分析（Raiffa）、博弈论（von Neumann）、竞争战略（Porter）、约束理论（Goldratt），以及《孙子兵法》《中庸》、王阳明、柏拉图、亚里士多德、康德、密尔、罗尔斯、Ubuntu 伦理学、佛教与耆那教哲学、伽达默尔、布罗代尔、香农、图灵、黑格尔等谱系。完整清单见 [`references/source-map.md`](references/source-map.md)、[`references/expert-sources.md`](references/expert-sources.md) 与 [`references/global-sources.md`](references/global-sources.md)。收录只代表影响力和适用性，不代表普适有效性。
+
+对以上来源的引用方式与版权审核记录见 [`SOURCE_AUDIT.md`](SOURCE_AUDIT.md)；作者信息见 [`AUTHORS.md`](AUTHORS.md)；引用格式见 [`CITATION.cff`](CITATION.cff)。

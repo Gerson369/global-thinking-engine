@@ -7,6 +7,9 @@
 
 **Current version: v6.0.0** ｜ Invocation name: `thinking-engine`
 
+Official repository: https://github.com/Gerson369/global-thinking-engine
+Author and maintainer: Gerson格森 (GitHub: [Gerson369](https://github.com/Gerson369))
+
 Ordinary AI, faced with a complex question, tends to produce a safe "there are pros and cons" answer — or keeps finding reasons that support what you already believe. This engine is not a mental-model showcase. It is a reasoning system constrained by an activation gate, capability routing, evidence checks, adversarial review, and an action loop.
 
 It does not make decisions for you, and it does not guarantee correctness. It reduces the risk of:
@@ -87,11 +90,48 @@ Windows PowerShell:
 irm https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.ps1 | iex
 ```
 
-The script downloads the latest release, verifies the package layout (a single `thinking-engine/` root with `SKILL.md`), and installs it into your skills directory (default `~/.codex/skills/`, override with the `SKILL_DIR` environment variable).
+**Inspect first, then run (safer)**
+
+Linux / macOS:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.sh
+cat install.sh
+bash install.sh
+```
+
+Windows PowerShell:
+
+```powershell
+Invoke-WebRequest `
+  https://raw.githubusercontent.com/Gerson369/global-thinking-engine/main/install.ps1 `
+  -OutFile install.ps1
+
+Get-Content .\install.ps1
+.\install.ps1
+```
+
+**What the installer does**
+
+- Installs the latest stable release by default (drafts and prereleases ignored); pin an exact version with `SKILL_VERSION=v6.0.0 bash install.sh` (Windows: `$env:SKILL_VERSION="v6.0.0"`) — a pinned version that does not exist is a hard error, never a silent fallback;
+- Downloads the release's `SHA256SUMS` and verifies the ZIP's SHA-256 before extraction; a mismatch aborts immediately and never touches an existing installation (if the release has no `SHA256SUMS`, the script clearly reports structure-only checking);
+- Rejects ZIPs with absolute paths, `../` traversal, or anything outside a single `thinking-engine/` root; verifies `SKILL.md` declares `name: thinking-engine` and that the package `VERSION` matches the release tag;
+- Backs up an existing installation, replaces it only after all checks pass, removes the backup after verifying the new install, and restores the old version on failure;
+- No sudo, no admin rights, no shell-config or system changes; only the `thinking-engine` directory itself is touched; the temp directory is always cleaned up.
+
+Target directory priority: `SKILL_DIR` > `CODEX_HOME/skills` > default `~/.codex/skills` (the skill lands in the `thinking-engine/` subdirectory). The installer prints the installed version, target directory, whether a previous version was replaced, and whether a rollback occurred.
+
+**Uninstall**
+
+```bash
+rm -rf ~/.codex/skills/thinking-engine
+```
+
+or remove the `thinking-engine` subdirectory inside your custom `SKILL_DIR` / `CODEX_HOME/skills`. **Do not delete the whole skills directory.**
 
 **Manual install**
 
-1. Download `thinking-engine-v6.0.0.zip` from [Releases](../../releases);
+1. Download `thinking-engine-v6.0.0.zip` from [Releases](../../releases) (verify against the `SHA256SUMS` asset);
 2. Unzip and confirm there is a single `thinking-engine` directory;
 3. Import it following the current Codex Skills installation documentation for your environment;
 4. Invoke with:
@@ -123,8 +163,16 @@ All pass for v6.0.0 (see [`AUDIT_REPORT.md`](AUDIT_REPORT.md)). Note: the evalua
 
 ## License
 
-**Pending author confirmation.** No open-source license is attached to this repository yet; all rights reserved by default until the author decides.
+The core files of this project are open-sourced under the [Mozilla Public License 2.0 (MPL-2.0)](LICENSE).
+
+You may use, modify, and distribute them, including commercially. If you modify MPL-2.0-covered files and distribute them, you must make the modified files available under MPL-2.0.
+
+The project name, logo, and official brand identity are not part of the trademark rights granted by the software license. Derivative projects must not present themselves as the official version or imply endorsement by the author or the official repository (see [`TRADEMARKS.md`](TRADEMARKS.md)).
+
+Full terms: [`LICENSE`](LICENSE).
 
 ## Acknowledgements
 
 Built on public intellectual traditions: system dynamics (Forrester, Meadows), judgment and decision research (Kahneman, Tversky, Tetlock), decision analysis (Raiffa), game theory (von Neumann), competitive strategy (Porter), Theory of Constraints (Goldratt), and the lineages recorded in [`references/source-map.md`](references/source-map.md), [`references/expert-sources.md`](references/expert-sources.md), and [`references/global-sources.md`](references/global-sources.md).
+
+See [`SOURCE_AUDIT.md`](SOURCE_AUDIT.md) for how these sources are cited and the copyright review record, [`AUTHORS.md`](AUTHORS.md) for authorship, and [`CITATION.cff`](CITATION.cff) for citation metadata.
